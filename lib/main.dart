@@ -15,7 +15,7 @@ import 'providers/medicine_provider.dart';
 import 'providers/streak_provider.dart';
 
 // SCREENS
-import 'screens/login_screen.dart';
+import 'screens/landing_screen.dart';
 import 'screens/main_layout.dart';
 
 // SERVICES
@@ -31,9 +31,6 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Initialize Groq AI Service
-  // Get your free API key from: https://console.groq.com
-  // For web development, we hardcode it here. For production, use environment variables or backend.
   const String groqApiKey = 'your_groq_api_key_here';
   
   if (groqApiKey.isNotEmpty) {
@@ -47,7 +44,7 @@ void main() async {
   if (!kIsWeb) {
     try {
       await NotificationService.init();
-      await MedicineNotificationService.init(); // Initialize medicine reminders
+      await MedicineNotificationService.init();
       AppLogger.info('Notification services initialized');
     } catch (e) {
       AppLogger.warning('Failed to initialize notifications', e);
@@ -94,7 +91,7 @@ class MyApp extends StatelessWidget {
             return const MainLayout();
           }
 
-          return const LoginScreen();
+          return const LandingScreen();
         },
       ),
     );
